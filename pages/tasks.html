@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../styles/css/tasks.css">
+    <title>Campus Planner | Tareas</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">UniPlanner</div>
+        <ul>
+            <li><a href="home.html">Dashboard</a></li>
+            <li><a href="tasks.html" class="active">Tareas</a></li>
+            <li><a href="calendar.html">Calendario</a></li>
+        </ul>
+    </nav>
+
+    <header class="banner">
+        <div class="banner-content">
+            <h1>¡Hola, Jimena!</h1>
+            <p>Tu progreso académico está al día. Enfócate hoy en tus entregas prioritarias.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <header class="task-header">
+            <h1>Mis Tareas</h1>
+            <button class="btn-primary" onclick="openModal()">+ Nueva Tarea</button>
+        </header>
+
+        <section class="task-grid">
+            <div class="column">
+                <h3>Pendientes</h3>
+                <ul id="pending" class="list">
+                    <li>Ensayo de Sociología <span class="tag">Urgente</span></li>
+                </ul>
+            </div>
+            <div class="column">
+                <h3>Pospuestos</h3>
+                <ul id="postponed" class="list">
+                    <li>Lectura de Bioética</li>
+                </ul>
+            </div>
+            <div class="column">
+                <h3>Completos</h3>
+                <ul id="completed" class="list done">
+                    <li>Quiz de Estadística</li>
+                </ul>
+            </div>
+        </section>
+        
+        <aside class="focus-box">
+            <p><strong>Dato útil:</strong> Tienes 2 tareas con entrega en menos de 24 horas. ¡Enfócate!</p>
+        </aside>
+    </main>
+</body>
+</html>

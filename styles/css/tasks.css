@@ -1,0 +1,66 @@
+:root {
+    --primary: #1e293b;     /* Azul noche profundo */
+    --accent: #3b82f6;      /* Azul vibrante */
+    --bg: #f8fafc;          /* Gris muy claro */
+    --card: #ffffff;
+    --text: #334155;        /* Texto legible */
+}
+
+body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+
+/* Banner con estilo moderno */
+.banner {
+    background: linear-gradient(135deg, var(--primary), #334155);
+    color: white;
+    padding: 40px 50px;
+    margin-bottom: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.banner h1 { margin: 0; font-size: 2rem; }
+.banner p { opacity: 0.8; margin-top: 5px; }
+
+.navbar { display: flex; justify-content: space-between; padding: 20px 50px; background: var(--white); border-bottom: 1px solid #eee; }
+.navbar ul { display: flex; list-style: none; gap: 20px; }
+.navbar a { text-decoration: none; color: var(--primary); font-weight: 500; }
+.navbar a.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+/* Ajuste de columnas para estilo minimalista */
+.task-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+.column { 
+    background: var(--card); 
+    padding: 24px; 
+    border-radius: 12px; 
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.column h3 { 
+    font-size: 0.85rem; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    color: #64748b; 
+    margin-bottom: 15px; 
+}
+
+/* Tareas individuales */
+.list li { 
+    padding: 14px; 
+    background: #f1f5f9; 
+    margin-bottom: 10px; 
+    border-radius: 8px; 
+    font-size: 0.95rem;
+    transition: transform 0.2s;
+}
+
+.list li:hover { transform: translateX(5px); background: #e2e8f0; }
+
+.btn-primary { 
+    background: var(--accent); 
+    color: white; 
+    padding: 12px 24px; 
+    border-radius: 8px; 
+    font-weight: 600; 
+    border: none;
+}
