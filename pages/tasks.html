@@ -53,5 +53,23 @@
             <p><strong>Dato útil:</strong> Tienes 2 tareas con entrega en menos de 24 horas. ¡Enfócate!</p>
         </aside>
     </main>
+    <div id="taskModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Agregar Nueva Tarea</h2>
+            <form id="addTaskForm">
+                <label for="taskName">Nombre de la tarea:</label>
+                <input type="text" id="taskName" required placeholder="Ej. Investigar sobre mitosis">
+                
+                <label for="taskTag">Etiqueta (opcional):</label>
+                <input type="text" id="taskTag" placeholder="Ej. Urgente">
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar Tarea</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="../app.js"></script>
 </body>
 </html>
