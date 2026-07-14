@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../styles/css/tasks.css">
     <title>Campus Planner | Tareas</title>
 </head>
@@ -16,33 +17,31 @@
     </nav>
 
     <header class="banner">
-        <div class="banner-content">
-            <h1>¡Hola, Jimena!</h1>
-            <p>Tu progreso académico está al día. Enfócate hoy en tus entregas prioritarias.</p>
-        </div>
+        <h1>¡Hola, Jimena!</h1>
+        <p>Tu progreso académico está al día. Enfócate hoy en tus entregas prioritarias.</p>
     </header>
 
     <main class="container">
         <header class="task-header">
-            <h1>Mis Tareas</h1>
+            <h2>Mis Tareas</h2>
             <button class="btn-primary" onclick="openModal()">+ Nueva Tarea</button>
         </header>
 
         <section class="task-grid">
             <div class="column">
-                <h3>Pendientes</h3>
+                <h3 class="col-title">Pendientes</h3>
                 <ul id="pending" class="list">
                     <li>Ensayo de Sociología <span class="tag">Urgente</span></li>
                 </ul>
             </div>
             <div class="column">
-                <h3>Pospuestos</h3>
+                <h3 class="col-title">Pospuestos</h3>
                 <ul id="postponed" class="list">
                     <li>Lectura de Bioética</li>
                 </ul>
             </div>
             <div class="column">
-                <h3>Completos</h3>
+                <h3 class="col-title">Completos</h3>
                 <ul id="completed" class="list done">
                     <li>Quiz de Estadística</li>
                 </ul>
@@ -53,19 +52,16 @@
             <p><strong>Dato útil:</strong> Tienes 2 tareas con entrega en menos de 24 horas. ¡Enfócate!</p>
         </aside>
     </main>
+
     <div id="taskModal" class="modal" style="display: none;">
         <div class="modal-content">
-            <h2>Agregar Nueva Tarea</h2>
+            <h2>Agregar Tarea</h2>
             <form id="addTaskForm">
-                <label for="taskName">Nombre de la tarea:</label>
-                <input type="text" id="taskName" required placeholder="Ej. Investigar sobre mitosis">
-                
-                <label for="taskTag">Etiqueta (opcional):</label>
-                <input type="text" id="taskTag" placeholder="Ej. Urgente">
-                
-                <div class="modal-actions">
+                <input type="text" id="taskName" placeholder="Nombre de la tarea" required>
+                <input type="text" id="taskTag" placeholder="Etiqueta">
+                <div class="modal-actions" style="display: flex; gap: 10px; margin-top: 20px;">
                     <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
-                    <button type="submit" class="btn-primary">Guardar Tarea</button>
+                    <button type="submit" class="btn-primary" style="flex: 1;">Guardar</button>
                 </div>
             </form>
         </div>

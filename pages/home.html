@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../styles/css/tasks.css">
+    <link rel="stylesheet" href="../styles/css/home.css">
+    <title>Dashboard | UniPlanner</title>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">UniPlanner</div>
+        <ul>
+            <li><a href="home.html" class="active">Dashboard</a></li>
+            <li><a href="tasks.html">Tareas</a></li>
+            <li><a href="calendar.html">Calendario</a></li>
+        </ul>
+    </nav>
+
+    <header class="banner">
+        <h1>Bienvenida, Jimena</h1>
+        <p>Tu progreso académico está al día. Enfócate hoy en tus entregas prioritarias.</p>
+    </header>
+
+    <main class="container">
+        <section class="dashboard-grid">
+            <div class="card stat-card">
+                <h3>Progreso Semanal</h3>
+                <div class="stat-big">75%</div>
+                <div class="progress-bar"><span style="width: 75%;"></span></div>
+                <p>Tareas completadas</p>
+            </div>
+            
+            <div class="card">
+                <h3>Próxima Entrega</h3>
+                <p class="highlight">Proyecto Integrador</p>
+                <small>15 de julio, 2026</small>
+                <div class="timer">Faltan 2 días</div>
+            </div>
+
+            <div class="card motivation">
+                <h3>Frase Académica</h3>
+                <p><em>"La educación es el pasaporte hacia el futuro."</em></p>
+            </div>
+        </section>
+
+        <section class="quick-actions">
+            <button class="btn-primary" onclick="location.href='tasks.html'">Gestionar Tareas</button>
+            <button class="btn-secondary">Subir Archivo</button>
+        </section>
+    </main>
+</body>
+</html>

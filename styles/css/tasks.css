@@ -1,102 +1,185 @@
+/* 1. Variables de Diseño */
 :root {
-    --primary: #1e293b;     /* Azul noche profundo */
-    --accent: #3b82f6;      /* Azul vibrante */
-    --bg: #f8fafc;          /* Gris muy claro */
-    --card: #ffffff;
-    --text: #334155;        /* Texto legible */
+    --primary: #7c3aed;   /* Morado Universitario */
+    --accent: #10b981;    /* Verde Esmeralda */
+    --bg: #f8fafc;        /* Fondo claro */
+    --card: #ffffff;      /* Fondo de tarjetas */
+    --text: #1e293b;      /* Texto principal */
+    --gray: #64748b;      /* Texto secundario */
 }
 
-body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); }
-
-/* Banner con estilo moderno */
-.banner {
-    background: linear-gradient(135deg, var(--primary), #334155);
-    color: white;
-    padding: 40px 50px;
-    margin-bottom: 30px;
-    border-radius: 16px;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+/* 2. Estilos Globales */
+body { 
+    font-family: 'Inter', system-ui, -apple-system, sans-serif; 
+    background-color: var(--bg); 
+    color: var(--text); 
+    margin: 0; 
+    padding-bottom: 50px;
 }
 
-.banner h1 { margin: 0; font-size: 2rem; }
-.banner p { opacity: 0.8; margin-top: 5px; }
+/* 3. Barra de Navegación */
+.navbar { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 20px 5%; 
+    background: white; 
+    border-bottom: 3px solid var(--accent); 
+}
 
-.navbar { display: flex; justify-content: space-between; padding: 20px 50px; background: var(--white); border-bottom: 1px solid #eee; }
-.navbar ul { display: flex; list-style: none; gap: 20px; }
-.navbar a { text-decoration: none; color: var(--primary); font-weight: 500; }
-.navbar a.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
-/* Ajuste de columnas para estilo minimalista */
-.task-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.logo { font-weight: 800; font-size: 1.6rem; color: var(--primary); letter-spacing: -1px; }
 
+.navbar ul { display: flex; list-style: none; gap: 30px; }
+
+.navbar a { 
+    text-decoration: none; 
+    color: var(--text); 
+    font-weight: 600; 
+    transition: color 0.3s; 
+}
+
+.navbar a:hover { color: var(--accent); }
+
+.navbar a.active { 
+    color: var(--primary); 
+    border-bottom: 2px solid var(--accent); 
+    padding-bottom: 5px;
+}
+
+/* 4. Banner */
+.banner { 
+    background: linear-gradient(135deg, var(--primary), #4c1d95); 
+    color: white; 
+    padding: 50px 5%; 
+    text-align: center; 
+}
+
+/* 5. Contenedor y Grid Centrado */
+.container { 
+    max-width: 1100px; 
+    margin: 40px auto; 
+    padding: 0 20px; 
+}
+
+.task-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 30px; 
+}
+
+.task-grid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px; 
+    width: 100%;
+}
+
+/* 6. Columnas y Tarjetas */
 .column { 
-    background: var(--card); 
-    padding: 24px; 
+    background: white; 
+    padding: 20px; 
     border-radius: 12px; 
     border: 1px solid #e2e8f0;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 }
 
-.column h3 { 
-    font-size: 0.85rem; 
+.col-title { 
+    color: var(--primary); 
+    font-size: 0.9rem; 
     text-transform: uppercase; 
-    letter-spacing: 1px; 
-    color: #64748b; 
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--accent); 
+    display: inline-block; 
     margin-bottom: 15px; 
 }
 
-/* Tareas individuales */
+.list { list-style: none; padding: 0; }
 .list li { 
-    padding: 14px; 
-    background: #f1f5f9; 
+    padding: 12px; 
+    background: #f9fafb; 
     margin-bottom: 10px; 
-    border-radius: 8px; 
-    font-size: 0.95rem;
-    transition: transform 0.2s;
+    border-radius: 6px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    border-left: 4px solid #e2e8f0;
 }
 
-.list li:hover { transform: translateX(5px); background: #e2e8f0; }
+.tag { 
+    background: #d1fae5; 
+    color: #065f46; 
+    font-size: 0.7rem; 
+    font-weight: 700;
+    padding: 3px 8px; 
+    border-radius: 5px; 
+}
 
+.done { opacity: 0.5; text-decoration: line-through; }
+
+/* 7. Elementos Utilitarios */
 .btn-primary { 
-    background: var(--accent); 
+    background: var(--primary); 
     color: white; 
-    padding: 12px 24px; 
+    border: none; 
+    padding: 10px 20px; 
     border-radius: 8px; 
-    font-weight: 600; 
-    border: none;
+    cursor: pointer; 
+    font-weight: 600;
+    transition: background 0.3s;
 }
 
-/* Estilos básicos para el Modal */
-.modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* Fondo oscuro semitransparente */
-    z-index: 1000;
+.btn-primary:hover { background: var(--accent); }
+
+.focus-box { 
+    margin-top: 40px; 
+    padding: 25px; 
+    background: #f0fdf4; 
+    border-left: 6px solid var(--accent); 
+    border-radius: 8px; 
 }
 
-.modal-content {
-    background-color: white;
-    margin: 15% auto; /* Centrado vertical y horizontal */
-    padding: 20px;
-    width: 400px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+/* 8. Modal - Centrado Total */
+.modal { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0, 0, 0, 0.6); /* Un poco más oscuro para que resalte */
+    display: flex; 
+    justify-content: center; /* Centrado horizontal */
+    align-items: center;     /* Centrado vertical */
+    z-index: 1000;           /* Asegura que esté por encima de todo */
+    margin:0;
 }
 
-.modal-actions {
-    margin-top: 20px;
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
+.modal-content { 
+    background: white; 
+    padding: 40px; 
+    border-radius: 16px; 
+    width: 90%; 
+    max-width: 400px; /* Limita el ancho en pantallas grandes */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    text-align: left;
+    position: relative; /* Para posicionar elementos internos si es necesario */
 }
 
-/* Opcional: asegurarte de que el botón de cerrar sea distinguible */
+.modal h2 { margin-top: 0; color: var(--primary); }
+
+.modal input { 
+    width: 100%; 
+    padding: 12px; 
+    margin: 10px 0; 
+    border: 1px solid #cbd5e1; 
+    border-radius: 8px; 
+    box-sizing: border-box; 
+}
+
 .btn-secondary {
-    background-color: #ccc;
+    background: #e2e8f0;
+    color: var(--text);
     border: none;
-    padding: 10px 15px;
+    padding: 10px 20px;
+    border-radius: 8px;
     cursor: pointer;
-    border-radius: 4px;
 }
