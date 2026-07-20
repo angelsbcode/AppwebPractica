@@ -199,35 +199,57 @@ body {
     font-size: 0.75rem;
 }
 
-/* Estilos para los botones de acción dentro de las tareas */
+/* Estilos para los botones de acción dentro de las tareas (MEJORADOS) */
+.task-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
 .btn-action {
-    background: #f1f5f9;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    padding: 6px 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
     cursor: pointer;
     font-size: 0.9rem;
-    transition: all 0.2s ease;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
 }
 
 .btn-action:hover {
-    background: #e2e8f0;
-    transform: scale(1.05);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Variaciones estéticas por tipo de botón */
+.btn-to-postponed:hover {
+    background: #fef9c3; /* Amarillo suave */
+    border-color: #fef08a;
+}
+
+.btn-to-pending:hover {
+    background: #e0f2fe; /* Azul suave */
+    border-color: #bae6fd;
+}
+
+.btn-to-complete:hover {
+    background: #d1fae5; /* Verde suave */
+    border-color: #a7f3d0;
+}
+
+.btn-edit:hover {
+    background: #f3e8ff; /* Morado suave */
+    border-color: #e9d5ff;
 }
 
 .btn-delete:hover {
-    background: #fee2e2;
+    background: #fee2e2; /* Rojo suave */
     border-color: #fca5a5;
-    color: #ef4444;
-}
-
-.btn-next:hover {
-    background: #dcfce7;
-    border-color: #bbf7d0;
-    color: var(--accent);
 }
 
 /* Modificación de la opacidad al completarse */

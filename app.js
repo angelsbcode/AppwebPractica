@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const dd = String(hoy.getDate()).padStart(2, '0');
         taskDateInput.min = `${yyyy}-${mm}-${dd}`;
     }
-    updateCompletedCount(); // Conteo inicial al cargar la página
+    updateTaskCounters(); // Conteo inicial al cargar la página
 });
 
 // ====== LÓGICA PARA AGREGAR TAREAS (UNIFICADA) ======
@@ -58,7 +58,7 @@ addTaskForm.addEventListener('submit', function(event) {
     // Por defecto, entra a la lista de pendientes
     pendingList.appendChild(newTaskLi);
     closeModal();
-    updateCompletedCount();
+    updateTaskCounters();
 });
 
 // ====== LÓGICA PARA ACTUALIZAR Y ELIMINAR (DELEGACIÓN DE EVENTOS) ======
@@ -70,7 +70,7 @@ document.addEventListener('click', function(event) {
         const taskItem = target.closest('li');
         if (taskItem && confirm('¿Estás seguro de que deseas eliminar esta tarea?')) {
             taskItem.remove();
-            updateCompletedCount();
+            updateTaskCounters();
         }
         return; 
     }
@@ -136,7 +136,28 @@ document.addEventListener('click', function(event) {
     }
 
     // Programador 4: Actualizar contador siempre al final de mover
-    updateCompletedCount();
+    updateTaskCounters();
 });
 
-// ====== TRABAJO DEL PROGRAMADOR 4: CONTADOR DE TAREAS ======
+// ====== CONTADORES DE TAREAS DINÁMICOS ======
+function updateTaskCounters() {
+    // 1. Obtener la cantidad de elementos li en cada contenedor
+    const totalPending = pendingList ? pendingList.children.length : 0;
+    const totalPostponed = postponedList ? postponedList.children.length : 0;
+    const totalCompleted = completedList ? completedList.children.length : 0;
+
+    // 2. Actualizar los elementos de los encabezados de las columnas
+    const pendingCountEl = document.getElementById('pending-count');
+    const postponedCountEl = document.getElementById('postponed-count');
+    const completedHeaderEl = document.getElementById('completed-count-header');
+
+    if (pendingCountEl) pendingCountEl.textContent = totalPending;
+    if (postponedCountEl) postponedCountEl.textContent = totalPostponed;
+    if (completedHeaderEl) completedHeaderEl.textContent = totalCompleted;
+
+    // 3. Actualizar el contador global inferior en la sección focus-box
+    const globalCompletedCountEl = document.getElementById('completed-count');
+    if (globalCompletedCountEl) {
+        globalCompletedCountEl.textContent = totalCompleted;
+    }
+}
