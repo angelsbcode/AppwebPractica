@@ -28,28 +28,64 @@
         </header>
 
         <section class="task-grid">
+            <!-- COLUMNA: PENDIENTES -->
             <div class="column">
                 <h3 class="col-title">Pendientes</h3>
                 <ul id="pending" class="list">
-                    <li>Ensayo de Sociología <span class="tag">Urgente</span></li>
+                    <li>
+                        <div class="task-info">
+                            <strong class="task-title">Ensayo de Sociología</strong>
+                            <small style="color: var(--gray); display: block; margin-top: 4px;">📅 Vence: 2026-07-21</small>
+                            <span class="tag" style="margin-top: 6px; display: inline-block;">Urgente</span>
+                        </div>
+                        <div class="task-actions" style="display: flex; gap: 6px;">
+                            <button class="btn-action btn-to-postponed" title="Posponer tarea">⏳</button>
+                            <button class="btn-action btn-to-complete" title="Marcar como completada">✓</button>
+                            <button class="btn-action btn-edit" title="Editar tarea">✏️</button>
+                            <button class="btn-action btn-delete" title="Eliminar tarea">🗑️</button>
+                        </div>
+                    </li>
                 </ul>
             </div>
+
+            <!-- COLUMNA: POSPUESTOS -->
             <div class="column">
                 <h3 class="col-title">Pospuestos</h3>
                 <ul id="postponed" class="list">
-                    <li>Lectura de Bioética</li>
+                    <li>
+                        <div class="task-info">
+                            <strong class="task-title">Lectura de Bioética</strong>
+                            <small style="color: var(--gray); display: block; margin-top: 4px;">📅 Vence: 2026-07-25</small>
+                        </div>
+                        <div class="task-actions" style="display: flex; gap: 6px;">
+                            <button class="btn-action btn-to-pending" title="Regresar a Pendientes">↩️</button>
+                            <button class="btn-action btn-to-complete" title="Marcar como completada">✓</button>
+                            <button class="btn-action btn-edit" title="Editar tarea">✏️</button>
+                            <button class="btn-action btn-delete" title="Eliminar tarea">🗑️</button>
+                        </div>
+                    </li>
                 </ul>
             </div>
+
+            <!-- COLUMNA: COMPLETOS -->
             <div class="column">
                 <h3 class="col-title">Completos</h3>
-                <ul id="completed" class="list done">
-                    <li>Quiz de Estadística</li>
+                <ul id="completed" class="list">
+                    <li class="done">
+                        <div class="task-info">
+                            <strong class="task-title">Quiz de Estadística</strong>
+                            <small style="color: var(--gray); display: block; margin-top: 4px;">📅 Vence: 2026-07-19</small>
+                        </div>
+                        <div class="task-actions" style="display: flex; gap: 6px;">
+                            <button class="btn-action btn-delete" title="Eliminar tarea">🗑️</button>
+                        </div>
+                    </li>
                 </ul>
             </div>
         </section>
         
         <aside class="focus-box">
-            <p><strong>Dato útil:</strong> Tienes 2 tareas con entrega en menos de 24 horas. ¡Enfócate!</p>
+            <p><strong>Dato útil:</strong> Tienes <span id="completed-count">0</span> tareas completadas en total.</p>
         </aside>
     </main>
 
