@@ -50,14 +50,14 @@ body {
 .banner { 
     background: linear-gradient(135deg, var(--primary), #4c1d95); 
     color: white; 
-    padding: 50px 5%; 
+    padding: 25px 5%; 
     text-align: center; 
 }
 
 /* 5. Contenedor y Grid Centrado */
 .container { 
     max-width: 1100px; 
-    margin: 40px auto; 
+    margin: 20px auto; 
     padding: 0 20px; 
 }
 
@@ -65,7 +65,7 @@ body {
     display: flex; 
     justify-content: space-between; 
     align-items: center; 
-    margin-bottom: 30px; 
+    margin-bottom: 15px; 
 }
 
 .task-grid { 
@@ -182,4 +182,19 @@ body {
     padding: 10px 20px;
     border-radius: 8px;
     cursor: pointer;
+}
+
+/* Estilo para el contenedor dentro del li */
+.list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Mantenemos tus otros estilos de .list li */
+}
+
+/* Asegurar que la fecha sea pequeña y clara */
+.list li small {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.75rem;
 }
