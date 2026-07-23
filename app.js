@@ -5,14 +5,19 @@ const pendingList = document.getElementById('pending');
 const postponedList = document.getElementById('postponed'); 
 const completedList = document.getElementById('completed');
 
+// Novedad: Esta variable nos dirá si estamos creando una tarea nueva (null) o editando una existente
+let currentEditItem = null; 
+
 // ====== CONTROL DEL MODAL & RESTRICCIÓN DE FECHA ======
-function openModal() {
+function openModal(isEdit = false) {
     taskModal.style.display = 'flex';
+    document.getElementById('modalTitle').textContent = isEdit ? 'Editar Tarea' : 'Agregar Tarea';
 }
 
 function closeModal() {
     taskModal.style.display = 'none';
     addTaskForm.reset();
+    currentEditItem = null; // Limpiamos la variable al cerrar
 }
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -24,129 +29,144 @@ document.addEventListener('DOMContentLoaded', function() {
         const dd = String(hoy.getDate()).padStart(2, '0');
         taskDateInput.min = `${yyyy}-${mm}-${dd}`;
     }
-    updateTaskCounters(); // Conteo inicial al cargar la página
+    updateTaskCounters(); 
 });
 
-// ====== LÓGICA PARA AGREGAR TAREAS (UNIFICADA) ======
+// ====== LÓGICA DE GUARDADO (CREAR NUEVA O ACTUALIZAR EXISTENTE) ======
 addTaskForm.addEventListener('submit', function(event) {
     event.preventDefault();
 
     const taskNameInput = document.getElementById('taskName').value.trim();
-    const taskTagInput = document.getElementById('taskTag').value.trim();
+    const taskPriorityInput = document.getElementById('taskPriority').value;
     const taskDateInput = document.getElementById('taskDate').value;
 
     if (taskNameInput === '') return;
 
-    // Crear el elemento de la tarea
-    const newTaskLi = document.createElement('li');
-    
-    // Inyectamos la estructura correcta con los botones de acción iniciales de "Pendientes"
-    newTaskLi.innerHTML = `
+    // Asignar la clase CSS correcta según la urgencia elegida
+    let priorityClass = '';
+    if (taskPriorityInput === 'Baja') priorityClass = 'tag-baja';
+    if (taskPriorityInput === 'Media') priorityClass = 'tag-media';
+    if (taskPriorityInput === 'Alta') priorityClass = 'tag-alta';
+    if (taskPriorityInput === 'Urgente') priorityClass = 'tag-urgente';
+
+    // HTML de la información (Excluyendo botones, para poder reutilizarlo)
+    const taskInfoHTML = `
         <div class="task-info">
             <strong class="task-title">${taskNameInput}</strong>
-            <small style="color: var(--gray); display: block; margin-top: 4px;">📅 Vence: ${taskDateInput || 'Sin fecha'}</small>
-            ${taskTagInput !== '' ? `<span class="tag" style="margin-top: 6px; display: inline-block;">${taskTagInput}</span>` : ''}
-        </div>
-        <div class="task-actions" style="display: flex; gap: 6px;">
-            <button class="btn-action btn-to-postponed" title="Posponer tarea">⏳</button>
-            <button class="btn-action btn-to-complete" title="Marcar como completada">✓</button>
-            <button class="btn-action btn-edit" title="Editar tarea">✏️</button>
-            <button class="btn-action btn-delete" title="Eliminar tarea">🗑️</button>
+            <div class="task-meta" style="display: flex; gap: 10px; align-items: center; margin-top: 8px;">
+                <span class="tag ${priorityClass}">${taskPriorityInput}</span>
+                <small class="task-date" style="color: var(--gray);">📅 Vence: ${taskDateInput || 'Sin fecha'}</small>
+            </div>
         </div>
     `;
 
-    // Por defecto, entra a la lista de pendientes
-    pendingList.appendChild(newTaskLi);
+    if (currentEditItem) {
+        // MODO EDICIÓN: Actualizamos solo el HTML de la información y mantenemos sus botones actuales
+        const actionsHTML = currentEditItem.querySelector('.task-actions').outerHTML;
+        currentEditItem.innerHTML = taskInfoHTML + actionsHTML;
+    } else {
+        // MODO CREACIÓN: Creamos el <li> desde cero con los botones de "Pendientes"
+        const newTaskLi = document.createElement('li');
+        newTaskLi.innerHTML = `
+            ${taskInfoHTML}
+            <div class="task-actions">
+                <button class="btn-action btn-to-postponed" title="Posponer tarea">⏳</button>
+                <button class="btn-action btn-to-complete" title="Marcar como completada">✓</button>
+                <button class="btn-action btn-edit" title="Editar tarea">✏️</button>
+                <button class="btn-action btn-delete" title="Eliminar tarea">🗑️</button>
+            </div>
+        `;
+        pendingList.appendChild(newTaskLi);
+    }
+
     closeModal();
     updateTaskCounters();
 });
 
-// ====== LÓGICA PARA ACTUALIZAR Y ELIMINAR (DELEGACIÓN DE EVENTOS) ======
+// ====== LÓGICA PARA ACTUALIZAR, ELIMINAR Y MOVER (DELEGACIÓN DE EVENTOS) ======
 document.addEventListener('click', function(event) {
     const target = event.target;
+    const taskItem = target.closest('li');
+    if (!taskItem) return;
 
     // 1. ELIMINAR TAREA
     if (target.classList.contains('btn-delete')) {
-        const taskItem = target.closest('li');
-        if (taskItem && confirm('¿Estás seguro de que deseas eliminar esta tarea?')) {
+        if (confirm('¿Estás seguro de que deseas eliminar esta tarea?')) {
             taskItem.remove();
             updateTaskCounters();
         }
         return; 
     }
 
-    // 2. ACTUALIZAR: EDITAR TEXTO Y FECHA
+    // 2. ABRIR EDICIÓN DE TAREA
     if (target.classList.contains('btn-edit')) {
-        const taskItem = target.closest('li');
-        if (taskItem) {
-            const titleEl = taskItem.querySelector('.task-title');
-            const nuevoTitulo = prompt('Editar el título de la tarea:', titleEl.textContent);
-            if (nuevoTitulo && nuevoTitulo.trim() !== '') {
-                titleEl.textContent = nuevoTitulo.trim();
-            }
+        // Extraemos los valores actuales de la tarjeta
+        const titleText = taskItem.querySelector('.task-title').textContent;
+        const tagEl = taskItem.querySelector('.tag');
+        const dateEl = taskItem.querySelector('.task-date');
+        
+        const priorityText = tagEl ? tagEl.textContent : '';
+        
+        let dateText = '';
+        if (dateEl) {
+            // Extraer solo la fecha de "📅 Vence: YYYY-MM-DD"
+            const parts = dateEl.textContent.split(': ');
+            if (parts.length > 1) dateText = parts[1].trim();
+            if (dateText === 'Sin fecha') dateText = '';
         }
+
+        // Llenamos el formulario del modal
+        document.getElementById('taskName').value = titleText;
+        document.getElementById('taskPriority').value = priorityText;
+        document.getElementById('taskDate').value = dateText;
+
+        // Guardamos la referencia de la tarea que estamos editando y abrimos el modal
+        currentEditItem = taskItem;
+        openModal(true);
         return;
     }
 
-    // 3. ACTUALIZAR SELECCIÓN DE DESTINO (CONTROL DE COLUMNAS)
-    const taskItem = target.closest('li');
-    if (!taskItem) return;
-
+    // 3. MOVER ENTRE COLUMNAS
     const actionsContainer = taskItem.querySelector('.task-actions');
-    if (!actionsContainer) return; // Protección por si no encuentra el contenedor de botones
+    if (!actionsContainer) return;
 
-    // ACCIÓN A: MOVER A POSPUESTOS (Desde Pendientes)
-    if (target.classList.contains('btn-to-postponed')) {
-        if (postponedList) {
-            actionsContainer.innerHTML = `
-                <button class="btn-action btn-to-pending" title="Regresar a Pendientes">↩️</button>
-                <button class="btn-action btn-to-complete" title="Marcar como completada">✓</button>
-                <button class="btn-action btn-edit" title="Editar tarea">✏️</button>
-                <button class="btn-action btn-delete" title="Eliminar tarea">🗑️</button>
-            `;
-            taskItem.classList.remove('done');
-            postponedList.appendChild(taskItem);
-        }
+    if (target.classList.contains('btn-to-postponed') && postponedList) {
+        actionsContainer.innerHTML = `
+            <button class="btn-action btn-to-pending" title="Regresar a Pendientes">↩️</button>
+            <button class="btn-action btn-to-complete" title="Marcar como completada">✓</button>
+            <button class="btn-action btn-edit" title="Editar tarea">✏️</button>
+            <button class="btn-action btn-delete" title="Eliminar tarea">🗑️</button>
+        `;
+        taskItem.classList.remove('done');
+        postponedList.appendChild(taskItem);
+    }
+    else if (target.classList.contains('btn-to-pending') && pendingList) {
+        actionsContainer.innerHTML = `
+            <button class="btn-action btn-to-postponed" title="Posponer tarea">⏳</button>
+            <button class="btn-action btn-to-complete" title="Marcar como completada">✓</button>
+            <button class="btn-action btn-edit" title="Editar tarea">✏️</button>
+            <button class="btn-action btn-delete" title="Eliminar tarea">🗑️</button>
+        `;
+        taskItem.classList.remove('done');
+        pendingList.appendChild(taskItem);
+    }
+    else if (target.classList.contains('btn-to-complete') && completedList) {
+        actionsContainer.innerHTML = `
+            <button class="btn-action btn-delete" title="Eliminar tarea">🗑️</button>
+        `;
+        taskItem.classList.add('done'); 
+        completedList.appendChild(taskItem);
     }
 
-    // ACCIÓN B: REGRESAR A PENDIENTES (Desde Pospuestos)
-    else if (target.classList.contains('btn-to-pending')) {
-        if (pendingList) {
-            actionsContainer.innerHTML = `
-                <button class="btn-action btn-to-postponed" title="Posponer tarea">⏳</button>
-                <button class="btn-action btn-to-complete" title="Marcar como completada">✓</button>
-                <button class="btn-action btn-edit" title="Editar tarea">✏️</button>
-                <button class="btn-action btn-delete" title="Eliminar tarea">🗑️</button>
-            `;
-            taskItem.classList.remove('done');
-            pendingList.appendChild(taskItem);
-        }
-    }
-
-    // ACCIÓN C: MARCAR COMO COMPLETADO (Desde Pendientes o Pospuestos)
-    else if (target.classList.contains('btn-to-complete')) {
-        if (completedList) {
-            // Regla estricta: Se eliminan botones de movimiento y edición, solo queda borrar
-            actionsContainer.innerHTML = `
-                <button class="btn-action btn-delete" title="Eliminar tarea">🗑️</button>
-            `;
-            taskItem.classList.add('done'); 
-            completedList.appendChild(taskItem);
-        }
-    }
-
-    // Programador 4: Actualizar contador siempre al final de mover
     updateTaskCounters();
 });
 
 // ====== CONTADORES DE TAREAS DINÁMICOS ======
 function updateTaskCounters() {
-    // 1. Obtener la cantidad de elementos li en cada contenedor
     const totalPending = pendingList ? pendingList.children.length : 0;
     const totalPostponed = postponedList ? postponedList.children.length : 0;
     const totalCompleted = completedList ? completedList.children.length : 0;
 
-    // 2. Actualizar los elementos de los encabezados de las columnas
     const pendingCountEl = document.getElementById('pending-count');
     const postponedCountEl = document.getElementById('postponed-count');
     const completedHeaderEl = document.getElementById('completed-count-header');
@@ -155,9 +175,6 @@ function updateTaskCounters() {
     if (postponedCountEl) postponedCountEl.textContent = totalPostponed;
     if (completedHeaderEl) completedHeaderEl.textContent = totalCompleted;
 
-    // 3. Actualizar el contador global inferior en la sección focus-box
     const globalCompletedCountEl = document.getElementById('completed-count');
-    if (globalCompletedCountEl) {
-        globalCompletedCountEl.textContent = totalCompleted;
-    }
+    if (globalCompletedCountEl) globalCompletedCountEl.textContent = totalCompleted;
 }

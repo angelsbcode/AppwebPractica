@@ -19,7 +19,7 @@
     </nav>
 
     <header class="banner">
-        <h1>¡Hola, Jimena!</h1>
+        <h1>¡Hola, Estudiante!</h1>
         <p>Tu progreso académico está al día. Enfócate hoy en tus entregas prioritarias.</p>
     </header>
 
@@ -36,8 +36,10 @@
                     <li>
                         <div class="task-info">
                             <strong class="task-title">Ensayo de Sociología</strong>
-                            <small style="color: var(--gray); display: block; margin-top: 4px;">📅 Vence: 2026-07-21</small>
-                            <span class="tag" style="margin-top: 6px; display: inline-block;">Urgente</span>
+                            <div class="task-meta" style="display: flex; gap: 10px; align-items: center; margin-top: 8px;">
+                                <span class="tag tag-urgente">Urgente</span>
+                                <small class="task-date" style="color: var(--gray);">📅 Vence: 2026-07-21</small>
+                            </div>
                         </div>
                         <div class="task-actions">
                             <button class="btn-action btn-to-postponed" title="Posponer tarea">⏳</button>
@@ -95,7 +97,13 @@
             <h2>Agregar Tarea</h2>
             <form id="addTaskForm">
                 <input type="text" id="taskName" placeholder="Nombre de la tarea" required>
-                <input type="text" id="taskTag" placeholder="Etiqueta">
+                <select id="taskPriority" required>
+                    <option value="" disabled selected>Nivel de urgencia</option>
+                    <option value="Baja">Baja</option>
+                    <option value="Media">Media</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Urgente">Urgente</option>
+                </select>
                 <input type="date" id="taskDate" required> 
                 
                 <div class="modal-actions" style="display: flex; gap: 10px; margin-top: 20px;">
